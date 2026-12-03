@@ -374,13 +374,14 @@ body.menu-open {
 }
 
 .project-card {
+  max-height: 500px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 10px;
   border: 1px solid rgba(239, 128, 1, 0.2);
   border-radius: 10px;
-  height: fit-content;
+  height: 100%;
   width: fit-content;
 }
 
@@ -717,6 +718,7 @@ body.modal-open {
 
   .project-card-img-container img {
     height: 100%;
+    border-radius: 10px;
   }
 
   .project-title {
