@@ -56,7 +56,7 @@
             <h1>JOURNEY SO FAR</h1>
           </div>
           <div class="resume-header-right">
-            <button class="btn btn--primary" onclick="">
+            <button id="btnDownloadCV" class="btn btn--primary">
               Download CV
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
                 <title>download</title>
@@ -380,6 +380,32 @@
             closeMenu();
           }
         });
+      });
+
+      document.getElementById("btnDownloadCV").addEventListener("click", async () => {
+        const rawUrl = "https://raw.githubusercontent.com/AchrafIbrahim/PORTFOLIO/main/doc/cv-ibrah.pdf";
+        const namaFile = "CV-IbrahMaula.pdf";
+
+        try {
+          const response = await fetch(rawUrl);
+          if (!response.ok) throw new Error("Gagal mengunduh file");
+
+          const blob = await response.blob();
+          const blobUrl = window.URL.createObjectURL(blob);
+
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = namaFile;
+
+          document.body.appendChild(link);
+          link.click();
+
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(blobUrl);
+        } catch (error) {
+          console.error("Error:", error);
+          window.open(rawUrl, "_blank");
+        }
       });
     </script>
   </body>
