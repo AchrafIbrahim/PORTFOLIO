@@ -517,7 +517,7 @@ body.menu-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 140px;
+  width: fit-content;
   height: 44px;
   padding: 12px 24px;
   border-radius: 50px;
